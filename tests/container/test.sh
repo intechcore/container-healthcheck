@@ -60,6 +60,6 @@ echo "ok: a service image with the binary turns healthy"
 wrong_port="$(docker run --detach --env HEALTHCHECK_PORT=8081 "${sample}")"
 containers+=("${wrong_port}")
 [[ "$(health_of "${wrong_port}")" = "unhealthy" ]] || fail "a probe of the wrong port does not turn the service unhealthy"
-docker inspect --format '{{range .State.Health.Log}}{{.Output}}{{end}}' "${wrong_port}" | grep -q "connection refused" \
+grep -q "connection refused" < <(docker inspect --format '{{range .State.Health.Log}}{{.Output}}{{end}}' "${wrong_port}") \
     || fail "the health log does not name the reason"
 echo "ok: a probe of the wrong port turns it unhealthy, with the reason in the health log"
