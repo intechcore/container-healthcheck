@@ -1,7 +1,7 @@
 # The image carries the static binary alone. It is not run on its own: other images copy
 # the binary in, COPY --from=ghcr.io/intechcore/container-healthcheck:<version>.
 
-FROM golang:1.27.4-trixie@sha256:0265811751813d84b20ece57dc7af6c2f9832595c5e8dc3d138f05aca9f9bf28 AS build
+FROM golang:1.27.5-trixie@sha256:0927a69e8e51ee2a7c8a9eebd81faf0dc9b363f3192a7e84f8c9b41635565f3c AS build
 
 WORKDIR /src
 COPY go.mod ./
