@@ -6,6 +6,10 @@ All notable changes to this project are recorded here. The format is based on
 
 ## [Unreleased]
 
+### Fixed
+
+- Only the CI run for the head of `main` updates the Trivy tracking issue. A duplicate issue is closed.
+
 ## [0.1.6] - 2026-12-11
 
 - Maintenance release: dependency and CI updates.
